@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block title %}My Bookings — Customer{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>MY BOOKINGS</h2>
+    <a href="{{ url_for('cust_view_distributers') }}" class="btn btn-primary">+ New Booking</a>
+</div>
+
+{% if bookings %}
+{% set accepted = bookings | selectattr('status', 'equalto', 'Accepted') | list %}
+{% if accepted %}
+<div class="booking-success">✅ Booking Successful! Your fuel will be delivered soon.</div>
+{% endif %}
+{% endif %}
+
+<div class="table-wrap">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>DATE</th>
+                <th>FUEL TYPE</th>
+                <th>QTY (L)</th>
+                <th>PRICE/L</th>
+                <th>TOTAL</th>
+                <th>PIN CODE</th>
+                <th>ADDRESS</th>
+                <th>MODE OF PAYMENT</th>
+                <th>STATUS</th>
+                <th>DIST NAME</th>
+                <th>EMAIL</th>
+                <th>PHONE</th>
+                <th>DIST ADDRESS</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for b in bookings %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ b.date }}</td>
+                <td><strong>{{ b.fuel_type }}</strong></td>
+                <td>{{ b.quantity }}</td>
+                <td>₹{{ "%.2f"|format(b.price_per_litre) }}</td>
+                <td>₹{{ "%.2f"|format(b.total_price) }}</td>
+                <td>{{ b.delivery_pincode }}</td>
+                <td class="address-td">{{ b.delivery_address }}</td>
+                <td>{{ b.payment_method }}</td>
+                <td><span class="badge badge-{{ b.status.lower() }}">{{ b.status }}</span></td>
+                <td>{{ b['distributer_name'] }}</td>
+                <td>{{ b['distributer_email'] }}</td>
+                <td>{{ b['distributer_phone'] }}</td>
+                <td class="address-td">{{ b['distributer_address'] }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="14" style="text-align:center;color:#999;padding:40px;">
+                    No bookings yet. <a href="{{ url_for('cust_view_distributers') }}" style="color:#0d1f6e;">Book your first fuel delivery →</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

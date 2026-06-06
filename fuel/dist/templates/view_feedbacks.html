@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Customer Feedbacks — Fuel Distribution{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>⭐ Customer Feedbacks</h2>
+</div>
+
+{% if feedbacks %}
+<div class="feedback-grid">
+    {% for fb in feedbacks %}
+    <div class="feedback-card">
+        <div class="fb-stars">
+            {% for i in range(fb.rating) %}⭐{% endfor %}
+            {% for i in range(5 - fb.rating) %}☆{% endfor %}
+        </div>
+        <p class="fb-msg">"{{ fb.message }}"</p>
+        <p class="fb-author">— {{ fb['customer_name'] }}</p>
+        <p class="fb-date">{{ fb.created_at.strftime('%d %b %Y') }}</p>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+    <div class="empty-icon">💬</div>
+    <h3>No Feedbacks Yet</h3>
+    <p>Be the first to share your experience.</p>
+</div>
+{% endif %}
+{% endblock %}

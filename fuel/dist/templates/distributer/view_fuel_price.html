@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block title %}View Fuel Price — Distributer{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>FUEL PRICES</h2>
+    <a href="{{ url_for('dist_add_fuel_price') }}" class="btn btn-primary">+ Add / Update Price</a>
+</div>
+
+{% if not prices %}
+<div class="empty-state" style="margin-bottom:20px;">
+    <div class="empty-icon">⛽</div>
+    <h3 style="color:#e74c3c;">Please Add Fuel Details.</h3>
+    <p>Set your fuel prices so customers can place bookings.</p>
+</div>
+{% endif %}
+
+<div class="table-wrap">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>FUEL TYPE</th>
+                <th>PRICE (₹/litre)</th>
+                <th>UPDATE PRICE</th>
+                <th>DELETE</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in prices %}
+            <tr>
+                <td><strong>{{ p.fuel_type }}</strong></td>
+                <td>₹{{ "%.2f"|format(p.price_per_litre) }}</td>
+                <td>
+                    <form method="POST" action="{{ url_for('update_fuel_price', pid=p.id) }}"
+                          class="inline-form inline-update-form">
+                        <input type="number" name="price" class="input-sm"
+                               value="{{ p.price_per_litre }}" step="0.01" min="0.01" required>
+                        <button type="submit" class="btn btn-danger btn-sm">UPDATE</button>
+                    </form>
+                </td>
+                <td>
+                    <a href="{{ url_for('delete_fuel_price', pid=p.id) }}"
+                       class="btn btn-secondary btn-sm"
+                       data-confirm="Remove {{ p.fuel_type }} price?">DELETE</a>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="4" style="text-align:center;color:#999;padding:30px;">No fuel prices added yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

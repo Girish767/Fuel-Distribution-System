@@ -1,0 +1,121 @@
+{% extends 'base.html' %}
+{% block title %}Book Fuel — {{ distributer.name }}{% endblock %}
+
+{% block content %}
+<div class="form-page">
+    <div class="form-card">
+        <h2>Book Fuel</h2>
+
+        <div class="dist-summary">
+            <strong>Distributor:</strong> {{ distributer.name }}<br>
+            <strong>City:</strong> {{ distributer.city }} &nbsp;|&nbsp;
+            <strong>PIN:</strong> {{ distributer.pincode }}<br>
+            <strong>Phone:</strong> {{ distributer.phone }}
+        </div>
+
+        <form method="POST" action="{{ url_for('book_fuel') }}" class="validate" novalidate>
+            <input type="hidden" name="distributer_id" value="{{ distributer.id }}">
+
+            <!-- Date (display only) -->
+            <div class="form-group">
+                <label class="form-label">Date</label>
+                <input type="text" id="booking_date_display" class="form-control" readonly>
+            </div>
+
+            <!-- Fuel type -->
+            <div class="form-group">
+                <label class="form-label" for="fuel_type">Fuel Type</label>
+                <select name="fuel_type" id="fuel_type" class="form-control" required>
+                    {% for fp in fuel_prices %}
+                    <option value="{{ fp.fuel_type }}" data-price="{{ fp.price_per_litre }}">
+                        {{ fp.fuel_type }} — ₹{{ "%.2f"|format(fp.price_per_litre) }} / litre
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- Quantity -->
+            <div class="form-group">
+                <label class="form-label" for="quantity">Number of Litres</label>
+                <input type="number" name="quantity" id="quantity" class="form-control"
+                       placeholder="e.g. 5" min="0.5" step="0.5" required>
+            </div>
+
+            <!-- Live total -->
+            <div class="price-calc-box">
+                <span class="price-calc-label">Total Amount (auto-calculated):</span>
+                <span class="price-calc-val" id="total_price_display">—</span>
+            </div>
+
+            <!-- Delivery pin code -->
+            <div class="form-group">
+                <label class="form-label">Delivery Pin Code</label>
+                <input type="text" name="delivery_pincode" class="form-control"
+                       placeholder="6-digit delivery pin code" maxlength="10" required>
+            </div>
+
+            <!-- Delivery address -->
+            <div class="form-group">
+                <label class="form-label">Address &amp; Landmark</label>
+                <textarea name="delivery_address" class="form-control" rows="3"
+                          placeholder="House/flat no., street, landmark..." required></textarea>
+            </div>
+
+            <!-- Payment Method -->
+            <div class="form-group">
+                <label class="form-label">Mode of Payment</label>
+                <div class="payment-options">
+
+                    <label class="payment-option">
+                        <input type="radio" name="payment_method" value="Cash on Delivery (COD)" checked>
+                        <div class="payment-option-body">
+                            <span class="payment-icon">💵</span>
+                            <div>
+                                <strong>Cash on Delivery (COD)</strong>
+                                <small>Pay in cash when the fuel is delivered to your address.</small>
+                            </div>
+                        </div>
+                    </label>
+
+                    <label class="payment-option">
+                        <input type="radio" name="payment_method" value="UPI">
+                        <div class="payment-option-body">
+                            <span class="payment-icon">📱</span>
+                            <div>
+                                <strong>UPI</strong>
+                                <small>Pay via Google Pay, PhonePe, Paytm or any UPI app.</small>
+                            </div>
+                        </div>
+                    </label>
+
+                    <label class="payment-option">
+                        <input type="radio" name="payment_method" value="Credit / Debit Card">
+                        <div class="payment-option-body">
+                            <span class="payment-icon">💳</span>
+                            <div>
+                                <strong>Credit / Debit Card</strong>
+                                <small>Visa, Mastercard, RuPay and all major cards accepted.</small>
+                            </div>
+                        </div>
+                    </label>
+
+                    <label class="payment-option">
+                        <input type="radio" name="payment_method" value="Net Banking">
+                        <div class="payment-option-body">
+                            <span class="payment-icon">🏦</span>
+                            <div>
+                                <strong>Net Banking</strong>
+                                <small>Pay directly from your bank account via internet banking.</small>
+                            </div>
+                        </div>
+                    </label>
+
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">Confirm Booking</button>
+            <a href="{{ url_for('cust_view_distributers') }}" class="btn btn-secondary btn-block">← Back</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

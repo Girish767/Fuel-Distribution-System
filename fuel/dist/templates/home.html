@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% block title %}Home — Fuel Distribution System{% endblock %}
+
+{% block content %}
+
+<!-- Hero -->
+<section class="hero">
+    <div class="hero-text">
+        <div class="hero-badge">🚀 Online Fuel Booking Platform</div>
+        <h1>Welcome to <span>Fuel</span> Distribution Website</h1>
+        <p>Book fuel delivery straight to your doorstep. Fast, transparent pricing, and reliable service — powered by local distributors.</p>
+        <div class="hero-actions">
+            <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg">Get Started Free</a>
+            <a href="{{ url_for('login') }}"    class="btn btn-outline-primary btn-lg">Login</a>
+        </div>
+    </div>
+    <div class="hero-visual">🚛</div>
+</section>
+
+<!-- Stats -->
+<div class="stats-bar">
+    <div class="stat-card">
+        <div class="stat-val">{{ total_dist }}</div>
+        <div class="stat-label">Active Distributors</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-val">{{ total_cust }}</div>
+        <div class="stat-label">Registered Customers</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-val">{{ total_book }}</div>
+        <div class="stat-label">Orders Placed</div>
+    </div>
+</div>
+
+<!-- How it works -->
+<section class="features">
+    <h2>How It Works</h2>
+    <div class="feat-grid">
+        <div class="feat-card">
+            <div class="feat-icon">📝</div>
+            <h3>Register</h3>
+            <p>Create your customer account in under a minute.</p>
+        </div>
+        <div class="feat-card">
+            <div class="feat-icon">🔍</div>
+            <h3>Find a Distributor</h3>
+            <p>Search by pin code or city to find local fuel distributors.</p>
+        </div>
+        <div class="feat-card">
+            <div class="feat-icon">⛽</div>
+            <h3>Book Fuel</h3>
+            <p>Select fuel type, enter quantity — price is auto-calculated.</p>
+        </div>
+        <div class="feat-card">
+            <div class="feat-icon">💵</div>
+            <h3>Pay on Delivery</h3>
+            <p>No online payment needed. Pay cash when fuel arrives (COD).</p>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

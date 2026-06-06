@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block title %}Revenue — Distributer{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>REVENUE</h2>
+</div>
+
+<div class="revenue-summary">
+    <div>
+        <div class="rev-label">Grand Total Revenue (Accepted Orders)</div>
+        <div class="rev-val">₹{{ "%.2f"|format(grand_total) }}</div>
+    </div>
+    <div style="font-size:3rem;">💰</div>
+</div>
+
+{% if not revenue %}
+<div class="empty-state">
+    <div class="empty-icon">📊</div>
+    <h3 style="color:#e74c3c;">No Revenue Yet.</h3>
+    <p>Revenue appears here once you accept customer bookings.</p>
+</div>
+{% endif %}
+
+<div class="table-wrap">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>DATE</th>
+                <th>FUEL TYPE</th>
+                <th>TOTAL QUANTITY (L)</th>
+                <th>ORDERS</th>
+                <th>TOTAL PRICE (₹)</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for r in revenue %}
+            <tr>
+                <td>{{ r.date }}</td>
+                <td><strong>{{ r.fuel_type }}</strong></td>
+                <td>{{ "%.1f"|format(r.qty) }} L</td>
+                <td>{{ r.orders }}</td>
+                <td>₹{{ "%.2f"|format(r.total) }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5" style="text-align:center;color:#999;padding:30px;">No revenue records.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

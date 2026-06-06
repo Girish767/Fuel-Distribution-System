@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Login — Fuel Distribution{% endblock %}
+
+{% block content %}
+<div class="form-page">
+    <div class="form-card">
+        <h2>Login to Your Account</h2>
+        <form method="POST" action="{{ url_for('login') }}" class="validate" novalidate>
+
+            <div class="form-group">
+                <label class="form-label" for="login_type">Login Type</label>
+                <select name="login_type" id="login_type" class="form-control" required>
+                    <option value="ADMIN"      {% if login_type=='ADMIN'       %}selected{% endif %}>ADMIN</option>
+                    <option value="DISTRIBUTER"{% if login_type=='DISTRIBUTER' %}selected{% endif %}>DISTRIBUTER</option>
+                    <option value="CUSTOMER"   {% if login_type=='CUSTOMER'    %}selected{% endif %}>CUSTOMER</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="email">Email</label>
+                <input type="email" name="email" id="email" class="form-control"
+                       placeholder="Enter your email"
+                       value="{{ email or '' }}" required autocomplete="email">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="password">Password</label>
+                <input type="password" name="password" id="password" class="form-control"
+                       placeholder="Enter your password" required autocomplete="current-password">
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">Login</button>
+        </form>
+
+        <p class="form-footer">
+            New customer? <a href="{{ url_for('register') }}">Register here</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

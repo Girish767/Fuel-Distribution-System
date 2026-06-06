@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}Give Feedback — Customer{% endblock %}
+
+{% block content %}
+<div class="form-page">
+    <div class="form-card">
+        <h2>Give Feedback</h2>
+        <p style="color:#a0accc;margin-bottom:24px;font-size:.9rem;">
+            Your feedback helps us improve our service. Please rate your experience.
+        </p>
+
+        <form method="POST" action="{{ url_for('give_feedback') }}" class="validate" novalidate>
+
+            <div class="form-group">
+                <label class="form-label">Your Rating</label>
+                <div class="star-rating" role="group" aria-label="Rating">
+                    {% for i in [5,4,3,2,1] %}
+                    <input type="radio" name="rating" id="star{{ i }}" value="{{ i }}" required>
+                    <label for="star{{ i }}" title="{{ i }} star{% if i > 1 %}s{% endif %}">★</label>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="message">Your Feedback</label>
+                <textarea name="message" id="message" class="form-control" rows="5"
+                          placeholder="Tell us about your fuel delivery experience..."
+                          required>{{ message or '' }}</textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">Submit Feedback</button>
+            <a href="{{ url_for('cust_view_distributers') }}" class="btn btn-secondary btn-block">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

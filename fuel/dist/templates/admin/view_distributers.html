@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block title %}Distributers — Admin{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>DISTRIBUTERS</h2>
+    <a href="{{ url_for('admin_add_distributer') }}" class="btn btn-primary">+ Add Distributer</a>
+</div>
+
+{% if distributers %}
+<div class="table-wrap">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>NAME</th>
+                <th>EMAIL</th>
+                <th>PHONE</th>
+                <th>CITY</th>
+                <th>PIN</th>
+                <th>ADDRESS</th>
+                <th>ACTION</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for d in distributers %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td><strong>{{ d.name }}</strong></td>
+                <td>{{ d.email }}</td>
+                <td>{{ d.phone }}</td>
+                <td>{{ d.city }}</td>
+                <td>{{ d.pincode }}</td>
+                <td class="address-td">{{ d.address }}</td>
+                <td>
+                    <a href="{{ url_for('delete_distributer', did=d.id) }}"
+                       class="btn btn-danger btn-sm"
+                       data-confirm="Delete distributer '{{ d.name }}'? This will also remove their fuel prices and bookings.">
+                        DELETE
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="empty-state">
+    <div class="empty-icon">🏪</div>
+    <h3>No Distributers Found</h3>
+    <p>Click <strong>Add Distributer</strong> to register the first one.</p>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block title %}Customers — Admin{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>CUSTOMERS</h2>
+    <span style="color:#666;font-size:.9rem;">Total: {{ customers|length }}</span>
+</div>
+
+{% if customers %}
+<div class="table-wrap">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>NAME</th>
+                <th>EMAIL</th>
+                <th>PHONE</th>
+                <th>ADDRESS</th>
+                <th>BOOKINGS</th>
+                <th>ACTION</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for c in customers %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td><strong>{{ c.name }}</strong></td>
+                <td>{{ c.email }}</td>
+                <td>{{ c.phone }}</td>
+                <td class="address-td">{{ c.address }}</td>
+                <td>{{ c.bookings|length }}</td>
+                <td>
+                    <a href="{{ url_for('delete_customer', cid=c.id) }}"
+                       class="btn btn-danger btn-sm"
+                       data-confirm="Delete customer '{{ c.name }}'?">
+                        DELETE
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="empty-state">
+    <div class="empty-icon">👤</div>
+    <h3 style="color:#e74c3c;">No Customers Found.</h3>
+    <p>Customers appear here once they register on the site.</p>
+</div>
+<div class="table-wrap" style="margin-top:16px;">
+    <table class="data-table">
+        <thead>
+            <tr><th>#</th><th>NAME</th><th>EMAIL</th><th>PHONE</th><th>ADDRESS</th><th>BOOKINGS</th><th>ACTION</th></tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+</div>
+{% endif %}
+{% endblock %}

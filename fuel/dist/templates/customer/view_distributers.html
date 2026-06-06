@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block title %}Find a Distributor — Customer{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>FIND A DISTRIBUTOR</h2>
+</div>
+
+<form method="GET" action="{{ url_for('cust_view_distributers') }}">
+    <div class="search-row">
+        <input type="text" name="q" id="searchInput" class="search-input"
+               placeholder="🔍  Search by pin code, city or address..."
+               value="{{ search or '' }}" autocomplete="off">
+        <button type="submit" class="btn btn-primary">Search</button>
+        {% if search %}
+        <a href="{{ url_for('cust_view_distributers') }}" id="clearSearch"
+           class="btn btn-secondary">✕ Clear</a>
+        {% endif %}
+    </div>
+</form>
+
+{% if search %}
+<p style="color:#666;margin-bottom:16px;font-size:.9rem;">
+    Showing results for "<strong>{{ search }}</strong>" — {{ distributers|length }} found
+</p>
+{% endif %}
+
+{% if distributers %}
+<div class="dist-grid">
+    {% for d in distributers %}
+    <div class="dist-card">
+        <div class="dist-card-icon">⛽</div>
+        <div class="dist-info">
+            <p><strong>NAME:</strong> {{ d.name }}</p>
+            <p><strong>EMAIL:</strong> {{ d.email }}</p>
+            <p><strong>PHONE:</strong> {{ d.phone }}</p>
+            <p><strong>CITY:</strong> {{ d.city }}</p>
+            <p><strong>PINCODE:</strong> {{ d.pincode }}</p>
+            <p><strong>ADDRESS:</strong> {{ d.address }}</p>
+
+            {% if d.fuel_prices %}
+            <div class="fuel-chips">
+                {% for fp in d.fuel_prices %}
+                <span class="fuel-chip">{{ fp.fuel_type }} ₹{{ "%.2f"|format(fp.price_per_litre) }}/L</span>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p class="no-fuel-msg">⚠ No fuel prices set yet</p>
+            {% endif %}
+        </div>
+
+        {% if d.fuel_prices %}
+        <a href="{{ url_for('book_fuel', id=d.id) }}" class="btn btn-primary">BOOK FUEL</a>
+        {% else %}
+        <button class="btn btn-secondary" disabled>Not Available</button>
+        {% endif %}
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+    <div class="empty-icon">🏪</div>
+    <h3>No Distributors Found</h3>
+    <p>{% if search %}Try a different pin code or city.{% else %}No distributors available yet.{% endif %}</p>
+</div>
+{% endif %}
+{% endblock %}

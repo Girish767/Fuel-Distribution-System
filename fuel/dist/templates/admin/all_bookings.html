@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}All Bookings — Admin{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>ALL BOOKINGS</h2>
+    <span style="color:#666;font-size:.9rem;">Total: {{ bookings|length }}</span>
+</div>
+
+{% if bookings %}
+<div class="table-wrap">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>DATE</th>
+                <th>CUSTOMER</th>
+                <th>DISTRIBUTER</th>
+                <th>FUEL</th>
+                <th>QTY (L)</th>
+                <th>TOTAL (₹)</th>
+                <th>PAYMENT</th>
+                <th>STATUS</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for b in bookings %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ b.date }}</td>
+                <td>{{ b['customer_name'] }}</td>
+                <td>{{ b['distributer_name'] }}</td>
+                <td>{{ b.fuel_type }}</td>
+                <td>{{ b.quantity }}</td>
+                <td>₹{{ "%.2f"|format(b.total_price) }}</td>
+                <td>{{ b.payment_method }}</td>
+                <td><span class="badge badge-{{ b.status.lower() }}">{{ b.status }}</span></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="empty-state">
+    <div class="empty-icon">📋</div>
+    <h3>No Bookings Yet</h3>
+    <p>Bookings will appear here once customers place orders.</p>
+</div>
+{% endif %}
+{% endblock %}
